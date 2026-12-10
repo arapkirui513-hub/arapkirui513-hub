@@ -40,7 +40,7 @@ flowchart LR
 - **Measured:** mobile PageSpeed rose from 56 to 95 after code splitting cut the dashboard bundle from about 435 kB to 48 kB. Serving aggregates from a static snapshot removed the 30 to 60 second backend wake-up from every page except facility search. 12 backend tests pass (10 Dec 2026).
 - **Limits:** the indices use documented, hand-chosen weights and have not been checked against health outcomes. The data is a fixed snapshot, and the free-tier API still cold-starts for search and export.
 - **Human review:** the indices rank counties for a planner to examine. They do not decide where services go.
-- [Live dashboard](https://kenya-health-dashboard.vercel.app/) · [Repository](https://github.com/arapkirui513-hub/kenya-health-dashboard) · [Case study](https://kevin-kirui.vercel.app/work/kenya-health-dashboard)
+- [Live dashboard](https://kenya-health-dashboard.vercel.app/) · [Repository](https://github.com/arapkirui513-hub/kenya-health-dashboard) · [Case study](https://kevinkirui.engineer/work/kenya-health-dashboard)
 
 ### 2. AI Image Understanding & Content Matching
 
@@ -51,7 +51,7 @@ Matches equipment images to healthcare content using vision metadata, embeddings
 - **Measured:** across 12 posts and 120 candidates, retrieval reached 60% Precision@10 and the guard raised accepted-suggestion precision to 66.67%. 89 of 89 tests passed (22 Sep 2026).
 - **Limits:** patient monitors scored only 20% Precision@10 and 28.57% guarded precision. The corpus is 43 images in four categories, and recall is not measured.
 - **Human review:** accepted suggestions are recommendations that a person approves or rejects through review endpoints. This is content matching, not clinical AI.
-- [Repository](https://github.com/arapkirui513-hub/flyrank-capstone-image-relevance) · [Case study](https://kevin-kirui.vercel.app/work/ai-image-content-matching)
+- [Repository](https://github.com/arapkirui513-hub/flyrank-capstone-image-relevance) · [Case study](https://kevinkirui.engineer/work/ai-image-content-matching)
 
 ### 3. Maintenance Triage
 
@@ -62,7 +62,7 @@ A bounded LLM endpoint that routes messy biomedical equipment maintenance report
 - **Measured:** 8 of 8 evaluation cases routed to the correct team in a single run (27 Aug 2026). 15 of 15 retry and cancellation tests pass (10 Dec 2026). A [companion evaluation](https://github.com/arapkirui513-hub/biomedical-maintenance-triage) records three diagnosed runs of an agent on 14 synthetic reports.
 - **Limits:** eight cases show the routing contract works and do not estimate real-world accuracy. The free model router can vary between runs.
 - **Human review:** urgency covers equipment and workflow impact only. Below 0.5 confidence the report goes to biomedical engineering for a person to assess.
-- [Repository](https://github.com/arapkirui513-hub/maintenance-triage) · [Case study](https://kevin-kirui.vercel.app/work/maintenance-triage)
+- [Repository](https://github.com/arapkirui513-hub/maintenance-triage) · [Case study](https://kevinkirui.engineer/work/maintenance-triage)
 
 ### 4. Clinical Workflow Signal Audit
 
@@ -73,7 +73,7 @@ Measures how long ICU warning signals take to reach someone who acts on them, ch
 - **Measured:** across 500 simulated events, median signal-to-action time was 36.0 minutes. Of 282 events with a response target, 101 met it (35.8%). 51 tests pass (10 Dec 2026), and every number regenerates from the repository.
 - **Limits:** all data is synthetic and the system has never run in a hospital. The results show the measurement works and say nothing about real ICU performance.
 - **Human review:** the output is an audit view for clinical and operations staff. It does not diagnose or trigger clinical action.
-- [Repository](https://github.com/arapkirui513-hub/clinical-workflow-signal-audit) · [Case study](https://kevin-kirui.vercel.app/work/clinical-workflow-signal-audit)
+- [Repository](https://github.com/arapkirui513-hub/clinical-workflow-signal-audit) · [Case study](https://kevinkirui.engineer/work/clinical-workflow-signal-audit)
 
 ### 5. Healthcare Report Job Queue
 
@@ -84,7 +84,7 @@ Runs biomedical maintenance PDF report generation as durable background jobs wit
 - **Measured:** `POST /reports` returned 202 Accepted in about 2 seconds while the PDF finished in the background. Five concurrent requests were all accepted, and a duplicate event did not start a second build. Verified with the Inngest Dev Server.
 - **Limits:** report state lives in memory, so a restart clears it. The renderer needs Google Chrome installed, and the data is 200 synthetic records.
 - **Human review:** reports summarise equipment maintenance for engineers to read. The system takes no action on the equipment.
-- [Repository](https://github.com/arapkirui513-hub/healthcare-report-job-queue) · [Case study](https://kevin-kirui.vercel.app/work/maintenance-reporting-pipeline)
+- [Repository](https://github.com/arapkirui513-hub/healthcare-report-job-queue) · [Case study](https://kevinkirui.engineer/work/maintenance-reporting-pipeline)
 
 ### 6. NairobiSignal
 
@@ -135,4 +135,4 @@ The handbook behind my portfolio site records architecture decisions, engineerin
 
 - **Email:** [arapkirui513@gmail.com](mailto:arapkirui513@gmail.com)
 - **LinkedIn:** [Kevin Kirui](https://www.linkedin.com/in/kevin-kirui-ba9593275/)
-- **Portfolio:** [kevin-kirui.vercel.app](https://kevin-kirui.vercel.app)
+- **Portfolio:** [kevinkirui.engineer](https://kevinkirui.engineer)
