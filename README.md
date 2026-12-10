@@ -1,8 +1,8 @@
 ﻿# Kevin Kirui
 
-**Healthcare AI Product Systems Specialist building workflow-first AI, analytics, and data systems for clinical operations.**
+**Healthcare AI Product Systems Specialist.** I build backend systems, data pipelines and AI workflows for biomedical equipment and clinical workflow data.
 
-I build backend systems, data pipelines and AI workflows for healthcare operations, mostly around biomedical equipment and clinical workflow data. Each system below lists what I measured, where it runs, what it cannot do, and where a person stays in charge of the decision.
+Each system below lists what I measured, where it runs and what it cannot do.
 
 **How to read the labels**
 
@@ -15,6 +15,15 @@ I build backend systems, data pipelines and AI workflows for healthcare operatio
 | Public data | Published open datasets |
 
 None of these systems is used in a hospital, and none makes clinical decisions.
+
+If a number below doesn't hold up when you check it against the repository, please open an issue on that repository.
+
+## Start here
+
+- **Backend and APIs:** [Maintenance Triage](https://github.com/arapkirui513-hub/maintenance-triage) and [Healthcare Report Job Queue](https://github.com/arapkirui513-hub/healthcare-report-job-queue)
+- **Health data and analytics:** [Kenya Health Facilities Dashboard](https://kenya-health-dashboard.vercel.app/) and [Clinical Workflow Signal Audit](https://github.com/arapkirui513-hub/clinical-workflow-signal-audit)
+- **Applied AI and evaluation:** [AI Image Understanding & Content Matching](https://github.com/arapkirui513-hub/flyrank-capstone-image-relevance) and [Maintenance Triage](https://github.com/arapkirui513-hub/maintenance-triage)
+- **How I work:** the [Engineering Handbook](https://github.com/arapkirui513-hub/kevin-kirui/blob/main/docs/README.md) behind my portfolio site
 
 ---
 
@@ -64,38 +73,15 @@ A bounded LLM endpoint that routes messy biomedical equipment maintenance report
 - **Human review:** urgency covers equipment and workflow impact only. Below 0.5 confidence the report goes to biomedical engineering for a person to assess.
 - [Repository](https://github.com/arapkirui513-hub/maintenance-triage) · [Case study](https://kevinkirui.engineer/work/maintenance-triage)
 
-### 4. Clinical Workflow Signal Audit
+### More systems
 
-`Locally verified` `Synthetic data`
+The full measurements, limits and human-review notes for these are in each repository and case study.
 
-Measures how long ICU warning signals take to reach someone who acts on them, checks escalation targets, flags data quality gaps, and represents events as FHIR R4 resources.
-
-- **Measured:** across 500 simulated events, median signal-to-action time was 36.0 minutes. Of 282 events with a response target, 101 met it (35.8%). 51 tests pass (10 Dec 2026), and every number regenerates from the repository.
-- **Limits:** all data is synthetic and the system has never run in a hospital. The results show the measurement works and say nothing about real ICU performance.
-- **Human review:** the output is an audit view for clinical and operations staff. It does not diagnose or trigger clinical action.
-- [Repository](https://github.com/arapkirui513-hub/clinical-workflow-signal-audit) · [Case study](https://kevinkirui.engineer/work/clinical-workflow-signal-audit)
-
-### 5. Healthcare Report Job Queue
-
-`Locally verified` `Synthetic data`
-
-Runs biomedical maintenance PDF report generation as durable background jobs with FastAPI and Inngest, adding retries, failure handling, idempotency and a concurrency limit to my earlier [synchronous report generator](https://github.com/arapkirui513-hub/biomedical-report-generator).
-
-- **Measured:** `POST /reports` returned 202 Accepted in about 2 seconds while the PDF finished in the background. Five concurrent requests were all accepted, and a duplicate event did not start a second build. Verified with the Inngest Dev Server.
-- **Limits:** report state lives in memory, so a restart clears it. The renderer needs Google Chrome installed, and the data is 200 synthetic records.
-- **Human review:** reports summarise equipment maintenance for engineers to read. The system takes no action on the equipment.
-- [Repository](https://github.com/arapkirui513-hub/healthcare-report-job-queue) · [Case study](https://kevinkirui.engineer/work/maintenance-reporting-pipeline)
-
-### 6. NairobiSignal
-
-`Runs locally` `Public data`
-
-Pulls Kenyan tech and business news from RSS feeds, scores each article with keyword weights for capital, policy and strategy signals, and shows the results in a Next.js dashboard over a FastAPI API.
-
-- **Measured:** 128 articles scored by 2 March 2026, reported from the project database.
-- **Limits:** no public deployment and no automated tests yet. Keyword scoring is brittle, and its precision has not been measured.
-- **Human review:** scores rank headlines for a person to read. They do not judge accuracy or importance.
-- [Repository](https://github.com/arapkirui513-hub/nairobi-signal)
+| # | System | Evidence | Measured | Main limit | Links |
+|---|---|---|---|---|---|
+| 4 | **Clinical Workflow Signal Audit**<br>Measures how long ICU warning signals take to reach someone who acts on them, using FHIR R4 resources. | `Locally verified` `Synthetic data` | Median signal-to-action time of 36.0 minutes across 500 simulated events. 51 tests pass (10 Dec 2026). | Synthetic data only. It says nothing about real ICU performance. | [Repository](https://github.com/arapkirui513-hub/clinical-workflow-signal-audit) · [Case study](https://kevinkirui.engineer/work/clinical-workflow-signal-audit) |
+| 5 | **Healthcare Report Job Queue**<br>Runs biomedical maintenance PDF reports as durable background jobs with FastAPI and Inngest. | `Locally verified` `Synthetic data` | `POST /reports` returned 202 Accepted in about 2 seconds while the PDF built in the background. A duplicate event did not start a second build. | Report state lives in memory, so a restart clears it. | [Repository](https://github.com/arapkirui513-hub/healthcare-report-job-queue) · [Case study](https://kevinkirui.engineer/work/maintenance-reporting-pipeline) |
+| 6 | **NairobiSignal**<br>Scores Kenyan tech and business news from RSS feeds for capital, policy and strategy signals. | `Runs locally` `Public data` | 128 articles scored by 2 March 2026. | No deployment or automated tests yet, and scoring precision is not measured. | [Repository](https://github.com/arapkirui513-hub/nairobi-signal) |
 
 ---
 
