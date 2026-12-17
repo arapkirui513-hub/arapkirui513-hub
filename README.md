@@ -2,6 +2,13 @@
 
 **Healthcare AI Product Systems Specialist.** I build backend systems, data pipelines and AI workflows for biomedical equipment and clinical workflow data.
 
+## Start here
+
+- **Backend and APIs:** [Maintenance Triage](https://github.com/arapkirui513-hub/maintenance-triage) and [Healthcare Report Job Queue](https://github.com/arapkirui513-hub/healthcare-report-job-queue)
+- **Health data and analytics:** [Kenya Health Facilities Dashboard](https://kenya-health-dashboard.vercel.app/) and [Clinical Workflow Signal Audit](https://github.com/arapkirui513-hub/clinical-workflow-signal-audit)
+- **Applied AI and evaluation:** [AI Image Understanding & Content Matching](https://github.com/arapkirui513-hub/flyrank-capstone-image-relevance) and [Maintenance Triage](https://github.com/arapkirui513-hub/maintenance-triage)
+- **How I work:** the [Engineering Handbook](https://github.com/arapkirui513-hub/kevin-kirui/blob/main/docs/README.md) behind my portfolio site
+
 Each system below lists what I measured, where it runs and what it cannot do.
 
 **How to read the labels**
@@ -17,13 +24,6 @@ Each system below lists what I measured, where it runs and what it cannot do.
 None of these systems is used in a hospital, and none makes clinical decisions.
 
 If a number below doesn't hold up when you check it against the repository, please open an issue on that repository.
-
-## Start here
-
-- **Backend and APIs:** [Maintenance Triage](https://github.com/arapkirui513-hub/maintenance-triage) and [Healthcare Report Job Queue](https://github.com/arapkirui513-hub/healthcare-report-job-queue)
-- **Health data and analytics:** [Kenya Health Facilities Dashboard](https://kenya-health-dashboard.vercel.app/) and [Clinical Workflow Signal Audit](https://github.com/arapkirui513-hub/clinical-workflow-signal-audit)
-- **Applied AI and evaluation:** [AI Image Understanding & Content Matching](https://github.com/arapkirui513-hub/flyrank-capstone-image-relevance) and [Maintenance Triage](https://github.com/arapkirui513-hub/maintenance-triage)
-- **How I work:** the [Engineering Handbook](https://github.com/arapkirui513-hub/kevin-kirui/blob/main/docs/README.md) behind my portfolio site
 
 ---
 
