@@ -46,7 +46,7 @@ flowchart LR
     API -->|facility search, CSV export| UI
 ```
 
-- **Measured:** mobile PageSpeed rose from 56 to 95 after code splitting cut the dashboard bundle from about 435 kB to 48 kB. Serving aggregates from a static snapshot removed the 30 to 60 second backend wake-up from every page except facility search. 12 backend tests pass (10 Dec 2026).
+- **Measured:** mobile PageSpeed rose from 56 to 95 after code splitting cut the dashboard bundle from about 435 kB to 48 kB. Serving aggregates from a static snapshot removed the 30 to 60 second backend wake-up from every page except facility search. 12 backend tests pass (10 Dec 2026), and they run in CI with a frontend lint and build on every push and pull request (passing, 17 Dec 2026).
 - **Limits:** the indices use documented, hand-chosen weights and have not been checked against health outcomes. The data is a fixed snapshot, and the free-tier API still cold-starts for search and export.
 - **Human review:** the indices rank counties for a planner to examine. They do not decide where services go.
 - [Live dashboard](https://kenya-health-dashboard.vercel.app/) · [Repository](https://github.com/arapkirui513-hub/kenya-health-dashboard) · [Case study](https://kevinkirui.engineer/work/kenya-health-dashboard)
@@ -68,7 +68,7 @@ Matches equipment images to healthcare content using vision metadata, embeddings
 
 A bounded LLM endpoint that routes messy biomedical equipment maintenance reports into a fixed schema, with input and output validation, one repair attempt, timeouts, a workflow deadline and a kill switch.
 
-- **Measured:** 8 of 8 evaluation cases routed to the correct team in a single run (27 Aug 2026). 15 of 15 retry and cancellation tests pass (10 Dec 2026). A [companion evaluation](https://github.com/arapkirui513-hub/biomedical-maintenance-triage) records three diagnosed runs of an agent on 14 synthetic reports.
+- **Measured:** 8 of 8 evaluation cases routed to the correct team in a single run (27 Aug 2026). 15 of 15 retry and cancellation tests pass (10 Dec 2026), and they run in CI on every push and pull request (passing, 17 Dec 2026). A [companion evaluation](https://github.com/arapkirui513-hub/biomedical-maintenance-triage) records three diagnosed runs of an agent on 14 synthetic reports.
 - **Limits:** eight cases show the routing contract works and do not estimate real-world accuracy. The free model router can vary between runs.
 - **Human review:** urgency covers equipment and workflow impact only. Below 0.5 confidence the report goes to biomedical engineering for a person to assess.
 - [Repository](https://github.com/arapkirui513-hub/maintenance-triage) · [Case study](https://kevinkirui.engineer/work/maintenance-triage)
